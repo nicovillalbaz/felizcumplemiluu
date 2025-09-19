@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nuestflix ❤️</title>
+  <meta name="description" content="Una sorpresa interactiva con nuestros videos románticos" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --bg-soft:#121219;
+      --card:#1a1a22;
+      --accent:#e50914;
+      --text:#f1f1f5;
+      --muted:#a7a7b3;
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,Arial,sans-serif}
+    .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:20px;padding:14px 22px;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.2) 60%,transparent)}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+    .logo span{font-size:22px}
+    .logo .heart{color:var(--accent);font-size:22px}
+    .chip{background:#2c2c3a;color:var(--muted);padding:6px 10px;border-radius:999px;font-size:12px}
+    .row{padding:16px 20px}
+    .row h2{font-size:18px;margin:10px 4px}
+    .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,18vw);gap:12px;overflow:auto;padding:8px 4px;scroll-snap-type:x mandatory}
+    .card{position:relative;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--card);min-height:220px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer}
+    .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+    .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.85))}
+    .card:hover img{transform:scale(1.04)}
+    .card .meta{position:relative;padding:10px 12px;z-index:2}
+    .title{font-weight:700;font-size:14px}
+    .subtitle{font-size:12px;color:var(--muted)}
+    dialog.modal{border:none;padding:0;border-radius:20px;overflow:hidden;color:var(--text);background:var(--bg-soft);box-shadow:var(--shadow);width:min(940px,94vw)}
+    dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
+    .modal-grid{display:grid;grid-template-columns:1fr;gap:0}
+    .modal-media{position:relative;background:black;aspect-ratio:16/9}
+    .modal-media iframe,.modal-media video{width:100%;height:100%;border:0;display:block}
+    .modal-body{padding:18px 20px 22px;background:linear-gradient(180deg,#15151e,#0e0e14)}
+    .close-x{position:absolute;top:10px;right:12px;background:rgba(0,0,0,.45);color:white;border:0;border-radius:999px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
+    footer{opacity:.65;font-size:12px;padding:26px;text-align:center;color:var(--muted)}
+    .play{position:absolute;left:10px;bottom:10px;width:40px;height:40px;border-radius:999px;background:rgba(0,0,0,.55);display:grid;place-items:center;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+    .play::before{content:"▶";color:#fff;font-size:16px;margin-left:2px}
+    @media (max-width:860px){.modal-media{aspect-ratio:9/16}.rail{grid-auto-columns:minmax(140px,52vw)}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="logo"><span class="heart">❤</span><span>NUESTFLIX</span></div>
+    <span class="chip">Nosotros en video</span>
+  </header>
+
+  <main id="rows"></main>
+
+  <dialog class="modal" id="modal" aria-label="Reproductor de video">
+    <button class="close-x" title="Cerrar" id="closeModal">✕</button>
+    <div class="modal-grid">
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc" style="color:#e9e9ef"></p>
+      </div>
+    </div>
+  </dialog>
+<iframe src="https://player.vimeo.com/video/1119585755?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="240" height="427" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="IMG_1394"></iframe>
+<iframe src="https://player.vimeo.com/video/1119585569?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="240" height="427" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="IMG_0827"></iframe>
+<iframe src="https://player.vimeo.com/video/1119585370?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="240" height="427" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="IMG_0819"></iframe>
+<iframe src="https://player.vimeo.com/video/1119585331?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" width="240" height="427" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="8016e286-aa25-4da1-b53b-942195bc6861"></iframe>
+<footer>
+    Juntos pol chiempre mi amol 💘
+  </footer>
+
+  <script>
+    // ==============================
+    // Catálogo de ejemplo (reemplaza con tus videos)
+    // ==============================
+    const CATALOG = [
+      {
+        row: 'Nuestros momentos favoritos',
+        items: [
+          {
+            id:'viaje',
+            title:'Momentos antes de que muera mi celu',
+            subtitle:'Valió la pena capturar esto',
+            videoUrl:'https://youtu.be/ZhZT05VSnZQ',
+            description:'Recuerdos del nosotros y la quimica que tenemos.'
+          },
+          {
+            id:'cumple',
+            title:'Lengua con lengua mi amooor',
+            subtitle:'Como anuel y karol g hei',
+            videoUrl:'https://youtu.be/M7Ukd6-oBdA',
+            description:'Necesito volver a repetir ese concierto.'
+          },
+          {
+            id:'navidad',
+            title:'Fijate en la letra fijate en la letra',
+            subtitle:'Cuando tu quieras me llamassss',
+            videoUrl:'https://youtu.be/0-6Pl3KiNAo',
+            description:'Pero que yindooosh.'
+          },
+          {
+            id:'navidad',
+            title:'mi pumpeañosss',
+            subtitle:'maena te dio alergia',
+            videoUrl:'https://youtube.com/shorts/Ahz-pP7bzL8?feature=share',
+            description:'grashiash por pasar tan lindo ese dia conmigo.'
+          },
+          {
+            id:'navidad',
+            title:'Que vivan los noviossss',
+            subtitle:'en los fuegos artificiales guau',
+            videoUrl:'https://youtube.com/shorts/L34da5Q-h-8?feature=share',
+            description:'este solo deja ver en youtube por derechos de autor hei'
+          }
+        ]
+      },
+      {
+        row: '',
+        items: [
+          {
+            id:'short-1',
+            title:'ELLA QUIERE UN SALUDO DE ROMI',
+            subtitle:'Mambasore',
+            videoUrl:'https://youtube.com/shorts/zTL28OiQqBM?feature=share',
+            description:'Yo y mi yo famoso'
+          },
+          {
+            id:'short-2',
+            title:'Siempre mimoso',
+            subtitle:'qlq tu musiquita jsjjs',
+            videoUrl:'https://youtube.com/shorts/mep2H-0QQJg?feature=share',
+            description:'esa vez pio era que me sentí tan mal? jajsjja'
+          },
+          {
+            id:'short-3',
+            title:'Motomamiiii',
+            subtitle:'ho\'a potaite tu caño de escape jasjja',
+            videoUrl:'https://youtube.com/shorts/v0PwF_8V2UE?feature=share',
+            description:'El final jajsaksjjsj q tembo elias peladeando a full'
+          },
+          {
+            id:'short-4',
+            title:'De mis videos favoritos',
+            subtitle:'Nuestro lugar feliz',
+            videoUrl:'https://youtube.com/shorts/w_EgkeGE8bs?feature=share',
+            description:'El lugar que nos vio en nuestro primer día de novios, nuestro primer aniversario y también donde vamos a volver :)'
+          },
+          {
+            id:'short-5',
+            title:'Dia de peluuu',
+            subtitle:'Cuando ndoikoi mi producto',
+            videoUrl:'https://youtube.com/shorts/Q48y0vcoJGo?feature=share',
+            description:'embaapo i toda una noche jajsjsa poeshitaaaa'
+          }
+        ]
+      },
+      {
+        row: '',
+        items: [
+          {
+            id:'short-6',
+            title:'Ahora me acordé del audio de mierda que hubo en mambo esa vez',
+            subtitle:'jajsjjsjja offeo su parlante',
+            videoUrl:'https://youtube.com/shorts/L5_eYvF0Aww?feature=share',
+            description:'minuto 0:34 nm ya, ahi esta lo rescatable'
+          },
+          {
+            id:'short-7',
+            title:'HOLA PERDIDAAAAAA',
+            subtitle:'soy yo, el ex amooooor de tu vidaaaaaaa',
+            videoUrl:'https://youtube.com/shorts/bl_4KQeVpP0?feature=share',
+            description:'volvi, para volver a hacerte mia, pq un amor asi no se olvida'
+          },
+          {
+            id:'short-8',
+            title:'PASARÁAAA MÁS DE MIL AÑOS Y YO NO TE OLVIDO',
+            subtitle:'no aceptaré los puntos suspensivos :* ',
+            videoUrl:'https://youtube.com/shorts/yD8IeYCj4H0?feature=share',
+            description:'estar contigo es mi destino (ver en youtube por derechos de autor)'
+          },
+          {
+            id:'short-9',
+            title:'y cuando yo te vi',
+            subtitle:'me enamoré de inmediatooo',
+            videoUrl:'https://youtube.com/shorts/ky62uDCTLvw?feature=share',
+            description:'tu tiene la formula y la actividad, dame una vueltitaaa'
+          },
+          {
+            id:'short-10',
+            title:'MI TEMA AHORAAA',
+            subtitle:'como hago pa olvidarme de ella',
+            videoUrl:'https://youtube.com/shorts/t8RA11loKsk?feature=share',
+            description:'mi cuerpo camina solo, mi alma se fue tras de ti'
+          }
+        ]
+      },
+      {
+        row: '',
+        items: [
+          {
+            id:'short-11',
+            title:'Quiero decirte que te amo',
+            subtitle:'que a pesar que pasa el tiempo mas te extraño',
+            videoUrl:'https://youtube.com/shorts/DXchdhI99-w?feature=share',
+            description:'y ver todo lo que soñamos algun dia ya este terminado :('
+          },
+          {
+            id:'short-12',
+            title:'Pa que no te sientas sola',
+            subtitle:'quedate a mi lado ahora',
+            videoUrl:'https://youtube.com/shorts/AtlbB1vIslc?feature=share',
+            description:'dime si quieres conmigo como yo quiero contigo :)'
+          },
+          {
+            id:'short-13',
+            title:'muero tenerte',
+            subtitle:'solo conmigoo',
+            videoUrl:'https://youtube.com/shorts/X9V5vdpPEvg?feature=share',
+            description:'dame una señal para perder el miedo'
+          },
+          {
+            id:'short-14',
+            title:'dia de practicaaaa',
+            subtitle:'hetaaa che paciencia esa vez',
+            videoUrl:'https://youtube.com/shorts/er_GxMyuZPM?feature=share',
+            description:'el mejor instructor y la mejor alumna awww'
+          },
+          {
+            id:'short-15',
+            title:'casada o cansada?',
+            subtitle:'lo importante es que no estas soltera',
+            videoUrl:'https://youtube.com/shorts/zOrC0SyHXF4?feature=share',
+            description:'jajsjasj la simplicidad era lo mejor'
+          }
+        ]
+      }
+    ];
+
+    const rowsEl = document.querySelector('#rows');
+
+    function render(){
+      rowsEl.innerHTML='';
+      CATALOG.forEach(section =>{
+        const row=document.createElement('section');
+        row.className='row';
+        row.innerHTML=`<h2>${escapeHtml(section.row)}</h2><div class="rail"></div>`;
+        const rail=row.querySelector('.rail');
+        section.items.forEach(item=>rail.appendChild(card(item)));
+        rowsEl.appendChild(row);
+      });
+    }
+
+function card(item){
+  const el=document.createElement('article');
+  el.className='card';
+
+  let posterSrc = item.poster;
+  if(!posterSrc && item.videoUrl){
+    const ytId = extractYouTubeId(item.videoUrl);
+    if(ytId) posterSrc = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+  }
+
+  el.innerHTML=`
+    <img loading="lazy" alt="${escapeHtml(item.title)}" src="${posterSrc || 'assets/posters/default.jpg'}">
+    <div class="meta">
+      <div class="title">${escapeHtml(item.title)}</div>
+      <div class="subtitle">${escapeHtml(item.subtitle)}</div>
+    </div>
+    <div class="play" aria-hidden="true"></div>`;
+  el.addEventListener('click',()=>openModal(item));
+  return el;
+}
+
+// Extrae el ID de cualquier URL de YouTube
+function extractYouTubeId(url){
+  try{
+    const u = new URL(url);
+    if(u.hostname.includes('youtu.be')) return u.pathname.slice(1);
+    if(u.searchParams.get('v')) return u.searchParams.get('v');
+    if(u.pathname.includes('/shorts/')) return u.pathname.split('/shorts/')[1];
+    if(u.pathname.includes('/embed/')) return u.pathname.split('/embed/')[1];
+  }catch(e){}
+  return null;
+}
+
+
+    const $modal=document.querySelector('#modal');
+    const $close=document.querySelector('#closeModal');
+    const $modalMedia=document.querySelector('#modalMedia');
+
+    function openModal(item){
+      document.querySelector('#modalTitle').textContent=item.title||'';
+      document.querySelector('#modalDesc').textContent=item.description||'';
+
+      const url = item.videoUrl || '';
+      if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)){
+        const poster = item.poster ? ` poster="${item.poster}"` : '';
+        $modalMedia.innerHTML=`<video src="${url}" controls autoplay playsinline preload="metadata"${poster}></video>`;
+      }else{
+        const src = toYouTubeEmbed(url, true);
+        $modalMedia.innerHTML=`<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="origin-when-cross-origin"></iframe>`;
+      }
+const closeBtn = document.createElement('button');
+closeBtn.className = 'close-overlay';
+closeBtn.id = 'closeOverlay';
+closeBtn.setAttribute('aria-label','Cerrar');
+closeBtn.textContent = '✕';
+closeBtn.onclick = ()=>{ $modal.close(); $modalMedia.innerHTML=''; };
+$modalMedia.appendChild(closeBtn);
+      if(typeof $modal.showModal==='function') $modal.showModal();
+    }
+
+    function toYouTubeEmbed(url, autoplay){
+      if(!url) return '';
+      try{
+        const u = new URL(url);
+        let id='';
+        if(u.hostname.includes('youtu.be')) id = u.pathname.replace('/','');
+        else if(u.searchParams.get('v')) id = u.searchParams.get('v');
+        else if(u.pathname.includes('/shorts/')) id = u.pathname.split('/shorts/')[1];
+        else if(u.pathname.includes('/embed/')) id = u.pathname.split('/embed/')[1];
+        const base = `https://www.youtube-nocookie.com/embed/${id}`;
+        return autoplay ? `${base}?autoplay=1&rel=0&modestbranding=1&playsinline=1` : `${base}?rel=0&modestbranding=1&playsinline=1`;
+      }catch(e){ return url; }
+    }
+
+    $close.addEventListener('click',()=>{ $modal.close(); $modalMedia.innerHTML=''; });
+    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape' && $modal.open){ $modal.close(); $modalMedia.innerHTML=''; }});
+
+    function escapeHtml(str){
+      return String(str).replace(/[&<>\"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[s]));
+    }
+
+    render();
+  </script>
+</body>
+</html>
